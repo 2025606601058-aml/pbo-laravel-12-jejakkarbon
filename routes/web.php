@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EmissionActivityController;
 use App\Http\Controllers\CalculatorController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
@@ -18,8 +19,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::middleware('role:user')->group(function () {
-        Route::get('/calculator', [CalculatorController::class, 'index'])->name('calculator');
-        Route::post('/calculator', [CalculatorController::class, 'calculate'])->name('calculator.calculate');
+Route::middleware('role:user')->group(function () {
+    Route::get('/calculator', [CalculatorController::class, 'index'])->name('calculator');
+    Route::post('/calculator', [CalculatorController::class, 'calculate'])->name('calculator.calculate');
+    Route::resource('activities', EmissionActivityController::class)->except('show');
     });
 });

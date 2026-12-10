@@ -21,6 +21,7 @@
         <li class="nav-item"><a class="nav-link" href="{{ route('calculator') }}">Kalkulator</a></li>
       @endif
       </ul>
+        <li class="nav-item"><a class="nav-link" href="{{ route('activities.index') }}">Aktivitas</a></li>
       <span class="navbar-text me-3">{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
       <form method="POST" action="{{ route('logout') }}">
         @csrf
