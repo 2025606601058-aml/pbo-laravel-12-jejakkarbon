@@ -17,7 +17,9 @@
       @auth
       <ul class="navbar-nav me-auto">
         <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a></li>
-        {{-- link menu lain ditambahkan di fase berikutnya --}}
+      @if(! auth()->user()->isAdmin())
+        <li class="nav-item"><a class="nav-link" href="{{ route('calculator') }}">Kalkulator</a></li>
+      @endif
       </ul>
       <span class="navbar-text me-3">{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
       <form method="POST" action="{{ route('logout') }}">
