@@ -17,7 +17,10 @@
       @auth
       <ul class="navbar-nav me-auto">
         <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a></li>
-        @if(! auth()->user()->isAdmin())
+        @if(auth()->user()->isAdmin())
+          <li class="nav-item"><a class="nav-link" href="{{ route('admin.factors.index') }}">Faktor Emisi</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ route('admin.rewards.index') }}">Kelola Reward</a></li>
+        @else
           <li class="nav-item"><a class="nav-link" href="{{ route('calculator') }}">Kalkulator</a></li>
           <li class="nav-item"><a class="nav-link" href="{{ route('activities.index') }}">Aktivitas</a></li>
           <li class="nav-item"><a class="nav-link" href="{{ route('offsets.index') }}">Offset</a></li>
