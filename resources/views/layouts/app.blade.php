@@ -17,11 +17,12 @@
       @auth
       <ul class="navbar-nav me-auto">
         <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Dashboard</a></li>
-      @if(! auth()->user()->isAdmin())
-        <li class="nav-item"><a class="nav-link" href="{{ route('calculator') }}">Kalkulator</a></li>
-      @endif
+        @if(! auth()->user()->isAdmin())
+          <li class="nav-item"><a class="nav-link" href="{{ route('calculator') }}">Kalkulator</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ route('activities.index') }}">Aktivitas</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ route('offsets.index') }}">Offset</a></li>
+        @endif
       </ul>
-        <li class="nav-item"><a class="nav-link" href="{{ route('activities.index') }}">Aktivitas</a></li>
       <span class="navbar-text me-3">{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>
       <form method="POST" action="{{ route('logout') }}">
         @csrf

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\OffsetActionController;
 use App\Http\Controllers\EmissionActivityController;
 use App\Http\Controllers\CalculatorController;
 use App\Http\Controllers\AuthController;
@@ -23,5 +24,6 @@ Route::middleware('role:user')->group(function () {
     Route::get('/calculator', [CalculatorController::class, 'index'])->name('calculator');
     Route::post('/calculator', [CalculatorController::class, 'calculate'])->name('calculator.calculate');
     Route::resource('activities', EmissionActivityController::class)->except('show');
+    Route::resource('offsets', OffsetActionController::class)->except('show');
     });
 });
