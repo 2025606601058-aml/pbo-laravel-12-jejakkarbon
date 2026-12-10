@@ -21,6 +21,7 @@
           <li class="nav-item"><a class="nav-link" href="{{ route('calculator') }}">Kalkulator</a></li>
           <li class="nav-item"><a class="nav-link" href="{{ route('activities.index') }}">Aktivitas</a></li>
           <li class="nav-item"><a class="nav-link" href="{{ route('offsets.index') }}">Offset</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ route('rewards.index') }}">Reward</a></li>
         @endif
       </ul>
       <span class="navbar-text me-3">{{ auth()->user()->name }} ({{ auth()->user()->role }})</span>

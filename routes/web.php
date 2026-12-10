@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\RewardController;
 use App\Http\Controllers\OffsetActionController;
 use App\Http\Controllers\EmissionActivityController;
 use App\Http\Controllers\CalculatorController;
@@ -25,5 +26,7 @@ Route::middleware('role:user')->group(function () {
     Route::post('/calculator', [CalculatorController::class, 'calculate'])->name('calculator.calculate');
     Route::resource('activities', EmissionActivityController::class)->except('show');
     Route::resource('offsets', OffsetActionController::class)->except('show');
+    Route::get('/rewards', [RewardController::class, 'index'])->name('rewards.index');
+    Route::post('/rewards/{reward}/redeem', [RewardController::class, 'redeem'])->name('rewards.redeem');
     });
 });
