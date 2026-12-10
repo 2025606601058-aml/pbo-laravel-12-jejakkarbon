@@ -21,7 +21,32 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'green_points',
+        'monthly_budget_kg',
     ];
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function activities()
+    {
+        return $this->hasMany(EmissionActivity::class);
+    }
+    public function offsetActions()
+    {
+        return $this->hasMany(OffsetAction::class);
+    }
+    public function redemptions()
+    {
+        return $this->hasMany(Redemption::class);
+    }
+    public function pointTransactions()
+    {
+        return $this->hasMany(PointTransaction::class);
+    }
 
     /**
      * The attributes that should be hidden for serialization.
@@ -40,5 +65,6 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'password' => 'hashed',
     ];
 }
