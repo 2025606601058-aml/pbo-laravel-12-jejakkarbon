@@ -3,10 +3,13 @@
 namespace App\Domain\Emission;
 
 use App\Exceptions\InvalidEmissionInputException;
+use App\Traits\FormatsCarbon;
 
 // Abstraction: abstract class tidak bisa diinstansiasi langsung
 abstract class EmissionSource
 {
+        use FormatsCarbon;
+
     // Encapsulation: protected, bisa diakses class turunan
     protected float $quantity;
     protected float $factor;
@@ -50,14 +53,14 @@ abstract class EmissionSource
 
     abstract public function getUnit(): string;
 
-    public function describe(): string
+        public function describe(): string
     {
         return sprintf(
-            '%s: %s %s = %s kg CO2e',
+            '%s: %s %s = %s',
             $this->getCategory(),
             $this->quantity,
             $this->getUnit(),
-            number_format($this->calculate(), 2, ',', '.')
+            $this->formatKg($this->calculate())
         );
     }
 }
