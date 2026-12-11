@@ -1,66 +1,106 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🌍 Jejak Karbon: Sistem Pemantauan Jejak Karbon & Daur Ulang
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web berbasis Laravel untuk mencatat emisi karbon harian, menghitungnya lewat kalkulator,
+mengumpulkan **Poin Hijau** dari aksi daur ulang dan penanaman pohon, lalu menukarnya dengan reward.
 
-## About Laravel
+**Fitur pembeda:** Carbon Budget Bulanan (status Aman/Waspada/Melebihi), Green Level
+(Seedling, Sprout, Tree, Forest), dan simulator jumlah pohon untuk menetralkan emisi.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Identitas Mahasiswa
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| | |
+|---|---|
+| Nama | Amelia Suci Fitriani |
+| No. Absen | 2025606601058 |
+| Kelas | B |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Teknologi
 
-## Learning Laravel
+- PHP 8.1
+- Laravel 10.50
+- MySQL (XAMPP)
+- Bootstrap 5.3, PHPUnit
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Fitur
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- Autentikasi: login, logout, registrasi
+- Role: Admin dan User (middleware `role`)
+- Dashboard terpisah untuk admin dan user
+- CRUD 4 entitas: Aktivitas Emisi, Aksi Offset, Faktor Emisi (admin), Reward (admin)
+- Kalkulator karbon + simulator pohon
+- Poin hijau otomatis dari aksi offset, penukaran reward
+- Pencarian dan filter pada tabel data
+- Laporan bulanan user dan admin (bisa dicetak)
+- Validasi input dan aturan bisnis (poin tidak cukup, stok habis)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Pemetaan 14 Materi PBO
 
-## Laravel Sponsors
+| No | Konsep | Class | File |
+|---|---|---|---|
+| 1-2 | Class & Object | CarbonBudget, GreenLevel, CarbonConverter, EmissionSource, TransportEmission, RecyclingOffset | `app/Domain/` |
+| 3 | Property & Method | CarbonBudget | `app/Domain/CarbonBudget.php` |
+| 4 | Constructor & Destructor | CarbonBudget (`__construct`, `__destruct`) | `app/Domain/CarbonBudget.php` |
+| 5 | Encapsulation | CarbonBudget (private + getter/setter), EmissionSource (protected) | `app/Domain/` |
+| 6 | Inheritance | EmissionSource → TransportEmission, ElectricityEmission | `app/Domain/Emission/` |
+| 7 | Polymorphism | override `calculate()`; RecyclingOffset vs TreePlantingOffset | `app/Domain/` |
+| 8 | Abstraction | EmissionSource (abstract class) | `app/Domain/Emission/EmissionSource.php` |
+| 9 | Interface | CarbonOffsetInterface | `app/Interfaces/CarbonOffsetInterface.php` |
+| 10 | Static, Final, Trait | CarbonConverter (final + static), EmissionSourceFactory::make, FormatsCarbon | `app/Domain/`, `app/Traits/` |
+| 11 | Exception Handling | InvalidEmissionInputException, InsufficientPointsException, RewardOutOfStockException | `app/Exceptions/` |
+| 12 | Relasi Objek & DB | OffsetService, ReportService + relasi Eloquent | `app/Services/`, `app/Models/` |
+| 13 | MVC & Service Layer | Route → Controller → Service → Domain/Model → View | `routes/`, `app/` |
+| 14 | Testing & Publikasi | EmissionPolymorphismTest, CarbonBudgetTest, AccessControlTest, RewardRedemptionTest | `tests/` |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## Instalasi
 
-### Premium Partners
+```bash
+git clone https://github.com/2025606601058-aml/pbo-laravel-12-jejakkarbon.git
+cd pbo-laravel-12-jejakkarbon
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+1. Nyalakan **MySQL** di XAMPP, lalu buat database `jejakkarbon` lewat phpMyAdmin.
+2. Atur `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `.env`.
+3. Jalankan:
 
-## Contributing
+```bash
+php artisan migrate --seed
+php artisan serve
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Buka `http://127.0.0.1:8000`.
 
-## Code of Conduct
+**Akun demo**
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@jejakkarbon.test | password |
+| User | amelia@jejakkarbon.test | password |
 
-## Security Vulnerabilities
+**Menjalankan test:** `php artisan test`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Screenshot
 
-## License
+### Sisi User
+![Login](docs/login.png)
+![Dashboard](docs/dashboard.png)
+![Kalkulator](docs/calculator.png)
+![Aktivitas](docs/activities.png)
+![Reward](docs/rewards.png)
+![Laporan](docs/report.png)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Sisi Admin
+![Dashboard Admin](docs/admin-dashboard.png)
+![Faktor Emisi](docs/admin-factors.png)
+![Kelola Reward](docs/admin-rewards.png)
+![Laporan](docs/admin-report.png)
+
+### Pengujian
+![Hasil Test](docs/test.png)
+
+
+## Video Demo
+
+[Tonton di YouTube](https://youtube.com/...)
