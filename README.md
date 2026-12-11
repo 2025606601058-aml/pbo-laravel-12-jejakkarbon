@@ -103,4 +103,4 @@ Buka `http://127.0.0.1:8000`.
 
 ## Video Demo
 
-[Tonton di YouTube](https://youtube.com/...)
+[Tonton di YouTube]()
